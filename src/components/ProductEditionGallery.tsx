@@ -73,9 +73,10 @@ export const PRODUCT_SHOWCASE_EDITIONS: ShowcaseEditionItem[] = [
 
 interface ProductEditionGalleryProps {
   columns?: 2 | 3;
+  onSelectEdition?: (edition: ShowcaseEditionItem) => void;
 }
 
-export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProps) {
+export function ProductEditionGallery({ columns = 3, onSelectEdition }: ProductEditionGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -111,7 +112,9 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                 ₹{CALENDAR_EDITION_PRICE}
               </span>
             </div>
-            <span className="text-xs text-[#71717A] hidden sm:inline">· Tap any sheet to zoom</span>
+            <span className="text-xs text-[#71717A] hidden sm:inline">
+              · {onSelectEdition ? 'Tap any product to open page' : 'Tap any sheet to zoom'}
+            </span>
           </div>
         </div>
 
@@ -127,11 +130,19 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
               key={item.id}
               className="group bg-white/95 border border-[#E4E4E7] hover:border-[#18181B] rounded-lg overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-0.5 shadow-xs"
             >
-              <button
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`View ${item.title} full size`}
-                className="relative w-full aspect-[2/3] bg-[#F7F2E8] overflow-hidden block text-left"
+              <div
+                onClick={() => (onSelectEdition ? onSelectEdition(item) : setActiveIndex(idx))}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (onSelectEdition) onSelectEdition(item);
+                    else setActiveIndex(idx);
+                  }
+                }}
+                aria-label={onSelectEdition ? `Open ${item.title} page` : `View ${item.title} full size`}
+                className="relative w-full aspect-[2/3] bg-[#F7F2E8] overflow-hidden block text-left cursor-pointer"
               >
                 <img
                   src={item.imageUrl}
@@ -139,10 +150,18 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-black/60 text-white opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity inline-flex items-center justify-center">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveIndex(idx);
+                  }}
+                  aria-label={`Zoom ${item.title}`}
+                  className="absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-black/60 hover:bg-black/80 text-white opacity-85 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity inline-flex items-center justify-center"
+                >
                   <Maximize2 className="w-3.5 h-3.5" />
-                </span>
-              </button>
+                </button>
+              </div>
 
               <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3 bg-white">
                 <div>
@@ -152,9 +171,15 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                       ₹{item.price}
                     </span>
                   </div>
-                  <h4 className="mt-1 font-serif text-sm sm:text-lg font-semibold text-[#18181B] leading-snug line-clamp-2">
-                    {item.title}
-                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => (onSelectEdition ? onSelectEdition(item) : setActiveIndex(idx))}
+                    className="text-left block w-full"
+                  >
+                    <h4 className="mt-1 font-serif text-sm sm:text-lg font-semibold text-[#18181B] group-hover:text-[#1E3A8A] transition-colors leading-snug line-clamp-2">
+                      {item.title}
+                    </h4>
+                  </button>
                   <p className="mt-1 text-[11px] sm:text-xs text-[#52525B] line-clamp-1">
                     {item.subtitle}
                   </p>
@@ -166,10 +191,10 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                 <div className="pt-2.5 sm:pt-3 border-t border-[#F4F4F5] flex items-center justify-between gap-2 text-[11px] sm:text-xs">
                   <button
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => (onSelectEdition ? onSelectEdition(item) : setActiveIndex(idx))}
                     className="font-semibold text-[#18181B] hover:text-[#1E3A8A] transition-colors whitespace-nowrap py-1"
                   >
-                    Zoom
+                    {onSelectEdition ? 'View Product' : 'Zoom'}
                   </button>
                   <a
                     href={`https://wa.me/918770636787?text=${encodeURIComponent(
@@ -267,6 +292,19 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
+                {onSelectEdition && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const chosen = activeItem;
+                      setActiveIndex(null);
+                      onSelectEdition(chosen);
+                    }}
+                    className="px-3.5 py-2.5 text-xs font-semibold text-[#18181B] bg-white border border-[#D4D4D8] hover:border-[#18181B] rounded-md transition-colors whitespace-nowrap min-h-[40px]"
+                  >
+                    View Page
+                  </button>
+                )}
                 <a
                   href={`https://wa.me/918770636787?text=${encodeURIComponent(
                     `Hello Ekagra, I would like to order the 2027 Calendar (₹${activeItem.price}) — ${activeItem.title}.`,

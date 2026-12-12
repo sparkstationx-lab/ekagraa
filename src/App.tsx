@@ -6,7 +6,11 @@ import { updateSeoForPage } from './lib/format';
 import { Header, type ActivePage } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ProductsView } from './components/ProductsView';
+import { EditionDetailView } from './components/EditionDetailView';
+import { PRODUCT_SHOWCASE_EDITIONS, type ShowcaseEditionItem } from './components/ProductEditionGallery';
 import { QrCatalogPage } from './components/QrCatalogPage';
+import { QrPaymentPage } from './components/QrPaymentPage';
+import { PurchaseFormPage } from './components/PurchaseFormPage';
 import { CatalogView } from './components/CatalogView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { CartDrawer } from './components/CartDrawer';
@@ -18,8 +22,33 @@ import { ThemeBackground } from './components/ThemeBackground';
 const CART_STORAGE_KEY = 'kalendaria_cart_v1';
 const WISHLIST_STORAGE_KEY = 'kalendaria_wishlist_v1';
 
+function resolveInitialRoute(): { page: ActivePage; edition: ShowcaseEditionItem | null; qty: number } {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const productParam = params.get('product');
+    const matched = productParam
+      ? PRODUCT_SHOWCASE_EDITIONS.find((e) => e.id === productParam) ?? null
+      : null;
+    const rawQty = Number(params.get('qty') || 1);
+    const qty = Number.isFinite(rawQty) && rawQty >= 1 ? Math.min(100, Math.floor(rawQty)) : 1;
+    const pageParam = params.get('page');
+
+    if (pageParam === 'pay-qr' || pageParam === 'purchase-form') {
+      return { page: pageParam, edition: matched, qty };
+    }
+    if (matched) {
+      return { page: 'edition', edition: matched, qty };
+    }
+    if (pageParam === 'products' || pageParam === 'qr' || pageParam === 'info' || pageParam === 'catalog') {
+      return { page: pageParam, edition: null, qty: 1 };
+    }
+  } catch {}
+  return { page: 'home', edition: null, qty: 1 };
+}
+
 export default function App() {
-  const [page, setPage] = useState<ActivePage>('home');
+  const [initialRoute] = useState(resolveInitialRoute);
+  const [page, setPage] = useState<ActivePage>(initialRoute.page);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [infoTab, setInfoTab] = useState<string>('faq');
@@ -28,6 +57,8 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedEdition, setSelectedEdition] = useState<ShowcaseEditionItem | null>(initialRoute.edition);
+  const [purchaseQty, setPurchaseQty] = useState<number>(initialRoute.qty);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
 
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -91,9 +122,22 @@ export default function App() {
     } catch {}
   }, [wishlist]);
 
+  // Sync browser Back/Forward navigation
+  useEffect(() => {
+    const handlePopState = () => {
+      const resolved = resolveInitialRoute();
+      setPage(resolved.page);
+      setSelectedEdition(resolved.edition);
+      setPurchaseQty(resolved.qty);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   // Dynamic SEO per active page
   useEffect(() => {
     if (page === 'product' && selectedProduct) return; // handled by ProductDetailView
+    if (page === 'edition' && selectedEdition) return; // handled by EditionDetailView
     const metaMap: Record<ActivePage, [string, string]> = {
       home: [
         'Ekagra — Fine Calendar Publishing & Online Store',
@@ -103,9 +147,21 @@ export default function App() {
         'Products — Ekagra',
         'Browse all published calendar editions in the dedicated Ekagra products column.',
       ],
+      edition: [
+        '2027 Calendar Edition — Ekagra',
+        'Archival 14-page 2027 devotional calendar edition printed in Gwalior.',
+      ],
       qr: [
         'Scan Catalog QR Code — Ekagra',
         'Scan the Ekagra product QR code for 2027 calendar pricing and direct ordering.',
+      ],
+      'pay-qr': [
+        'Scan and Continue to Pay — Ekagra',
+        'Scan the Ekagra QR code and continue to your purchase.',
+      ],
+      'purchase-form': [
+        'Complete Purchase — Ekagra',
+        'Enter your name, delivery address, and phone number to send your order.',
       ],
       catalog: [
         'Calendar Store — Ekagra',
@@ -117,7 +173,13 @@ export default function App() {
     };
     const [t, d] = metaMap[page];
     updateSeoForPage(t, d);
-  }, [page, selectedProduct]);
+  }, [page, selectedProduct, selectedEdition]);
+
+  const syncUrl = (nextUrl: string) => {
+    try {
+      window.history.pushState({}, '', nextUrl);
+    } catch {}
+  };
 
   const handleNavigate = (
     nextPage: ActivePage,
@@ -127,6 +189,34 @@ export default function App() {
     if (params?.search !== undefined) setSearchQuery(params.search);
     if (params?.infoTab !== undefined) setInfoTab(params.infoTab);
     setPage(nextPage);
+    if (nextPage === 'home') syncUrl(window.location.pathname);
+    else if (nextPage !== 'edition' && nextPage !== 'pay-qr' && nextPage !== 'purchase-form') {
+      syncUrl(`${window.location.pathname}?page=${nextPage}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleScanAndPay = (edition: ShowcaseEditionItem, quantity: number) => {
+    setSelectedEdition(edition);
+    setPurchaseQty(quantity);
+    setPage('pay-qr');
+    syncUrl(
+      `${window.location.pathname}?page=pay-qr&product=${encodeURIComponent(edition.id)}&qty=${quantity}`,
+    );
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleContinueToPurchaseForm = () => {
+    setPage('purchase-form');
+    const productQuery = selectedEdition ? `&product=${encodeURIComponent(selectedEdition.id)}` : '';
+    syncUrl(`${window.location.pathname}?page=purchase-form${productQuery}&qty=${purchaseQty}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSelectEdition = (edition: ShowcaseEditionItem) => {
+    setSelectedEdition(edition);
+    setPage('edition');
+    syncUrl(`${window.location.pathname}?product=${encodeURIComponent(edition.id)}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -273,6 +363,7 @@ export default function App() {
                   wishlist={wishlist}
                   onNavigate={handleNavigate}
                   onSelectProduct={handleSelectProduct}
+                  onSelectEdition={handleSelectEdition}
                   onQuickAdd={handleQuickAdd}
                   onToggleWishlist={handleToggleWishlist}
                 />
@@ -284,8 +375,42 @@ export default function App() {
                   wishlist={wishlist}
                   onNavigate={handleNavigate}
                   onSelectProduct={handleSelectProduct}
+                  onSelectEdition={handleSelectEdition}
                   onQuickAdd={handleQuickAdd}
                   onToggleWishlist={handleToggleWishlist}
+                />
+              )}
+
+              {page === 'edition' && selectedEdition && (
+                <EditionDetailView
+                  edition={selectedEdition}
+                  onBack={() => handleNavigate('products')}
+                  onSelectEdition={handleSelectEdition}
+                  onScanAndPay={handleScanAndPay}
+                  onNavigate={handleNavigate}
+                />
+              )}
+
+              {page === 'pay-qr' && (
+                <QrPaymentPage
+                  edition={selectedEdition}
+                  quantity={purchaseQty}
+                  onBack={() =>
+                    selectedEdition ? handleSelectEdition(selectedEdition) : handleNavigate('products')
+                  }
+                  onContinueToPurchase={handleContinueToPurchaseForm}
+                />
+              )}
+
+              {page === 'purchase-form' && (
+                <PurchaseFormPage
+                  edition={selectedEdition}
+                  quantity={purchaseQty}
+                  onBack={() =>
+                    selectedEdition
+                      ? handleScanAndPay(selectedEdition, purchaseQty)
+                      : handleNavigate('products')
+                  }
                 />
               )}
 

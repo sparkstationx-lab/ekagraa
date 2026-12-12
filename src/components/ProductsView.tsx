@@ -3,7 +3,7 @@ import { ArrowRight, Heart, Package, Search, ShoppingBag, Star, X } from 'lucide
 import type { Product } from '../types';
 import { formatINR, getDiscountPercent } from '../lib/format';
 import { CalendarVisual } from './CalendarVisual';
-import { ProductEditionGallery } from './ProductEditionGallery';
+import { ProductEditionGallery, type ShowcaseEditionItem } from './ProductEditionGallery';
 import type { ActivePage } from './Header';
 
 interface ProductsViewProps {
@@ -11,6 +11,7 @@ interface ProductsViewProps {
   wishlist: string[];
   onNavigate: (page: ActivePage, params?: { category?: string; search?: string; infoTab?: string }) => void;
   onSelectProduct: (product: Product) => void;
+  onSelectEdition: (edition: ShowcaseEditionItem) => void;
   onQuickAdd: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
 }
@@ -20,6 +21,7 @@ export function ProductsView({
   wishlist,
   onNavigate,
   onSelectProduct,
+  onSelectEdition,
   onQuickAdd,
   onToggleWishlist,
 }: ProductsViewProps) {
@@ -157,7 +159,7 @@ export function ProductsView({
 
         {/* Right Separate Product Column */}
         <section className="lg:col-span-9 space-y-8" aria-label="Products Column">
-          <ProductEditionGallery columns={3} />
+          <ProductEditionGallery columns={3} onSelectEdition={onSelectEdition} />
 
           {visibleProducts.length === 0 && products.length > 0 ? (
             <div className="bg-white/92 backdrop-blur-md border border-[#E4E4E7] rounded-lg p-10 text-center">

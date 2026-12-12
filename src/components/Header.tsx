@@ -4,7 +4,10 @@ import { Search, X } from 'lucide-react';
 export type ActivePage =
   | 'home'
   | 'products'
+  | 'edition'
   | 'qr'
+  | 'pay-qr'
+  | 'purchase-form'
   | 'catalog'
   | 'product'
   | 'checkout'

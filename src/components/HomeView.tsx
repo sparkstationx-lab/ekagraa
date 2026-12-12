@@ -13,7 +13,7 @@ import type { Category, Product, Review } from '../types';
 import { formatINR, getDiscountPercent } from '../lib/format';
 import { apiRequest } from '../lib/api';
 import { CalendarVisual } from './CalendarVisual';
-import { ProductEditionGallery } from './ProductEditionGallery';
+import { ProductEditionGallery, type ShowcaseEditionItem } from './ProductEditionGallery';
 import { SacredInvocationBanner } from './SacredInvocationBanner';
 import type { ActivePage } from './Header';
 
@@ -24,6 +24,7 @@ interface HomeViewProps {
   wishlist: string[];
   onNavigate: (page: ActivePage, params?: { category?: string; search?: string; infoTab?: string }) => void;
   onSelectProduct: (product: Product) => void;
+  onSelectEdition: (edition: ShowcaseEditionItem) => void;
   onQuickAdd: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
 }
@@ -58,6 +59,7 @@ export function HomeView({
   wishlist,
   onNavigate,
   onSelectProduct,
+  onSelectEdition,
   onQuickAdd,
   onToggleWishlist,
 }: HomeViewProps) {
@@ -253,7 +255,7 @@ export function HomeView({
 
             {/* Right Separate Products Column */}
             <div className="lg:col-span-8 space-y-8">
-              <ProductEditionGallery columns={3} />
+              <ProductEditionGallery columns={3} onSelectEdition={onSelectEdition} />
 
               {showcaseProducts.length > 0 && (
                 <>
