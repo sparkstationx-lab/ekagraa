@@ -14,7 +14,6 @@ import { formatINR, getDiscountPercent } from '../lib/format';
 import { apiRequest } from '../lib/api';
 import { CalendarVisual } from './CalendarVisual';
 import { ProductEditionGallery } from './ProductEditionGallery';
-import { ProductQrCard } from './ProductQrCard';
 import { SacredInvocationBanner } from './SacredInvocationBanner';
 import type { ActivePage } from './Header';
 
@@ -98,11 +97,6 @@ export function HomeView({
     }
   };
 
-  const scrollToProductsColumn = () => {
-    const el = document.getElementById('products-column');
-    el?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div>
       {/* 0. SACRED OPENING INVOCATION WITH DEEP VOICE & SOFT BANSURI */}
@@ -119,9 +113,9 @@ export function HomeView({
               Make Every Month Special
             </h1>
             <p className="mt-4 text-[15px] sm:text-base leading-relaxed text-[#52525B] max-w-xl">
-              Fine devotional artwork and archival 2027 print calendars crafted on heavy 350 GSM
-              cotton stock at our Gwalior studio—prepared for homes, mandirs, and thoughtful
-              gifting across India.
+              Fine devotional artwork and archival 2027 print calendars crafted on heavy glossy paper
+              at our Gwalior studio—prepared for homes, mandirs, and thoughtful gifting across
+              India.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
@@ -129,30 +123,24 @@ export function HomeView({
                 onClick={() => onNavigate('products')}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#18181B] hover:bg-[#1E3A8A] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
               >
-                <span>Explore Products · ₹159</span>
+                <span>Explore Products · ₹199</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 type="button"
-                onClick={scrollToProductsColumn}
+                onClick={() => onNavigate('qr')}
                 className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#18181B] bg-white/95 border border-[#D4D4D8] hover:border-[#18181B] rounded-md transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
               >
-                <span>Scan Catalog QR</span>
+                <span>Scan and Pay</span>
               </button>
             </div>
           </div>
 
           {/* Clean Hairline Specification Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 lg:gap-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#E4E4E7] shrink-0">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 lg:gap-8 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#E4E4E7] shrink-0">
             <div>
-              <div className="font-mono text-lg font-bold tabular-nums text-[#18181B]">₹159</div>
+              <div className="font-mono text-lg font-bold tabular-nums text-[#18181B]">₹199</div>
               <div className="text-xs text-[#52525B] mt-0.5">2027 Calendar</div>
-            </div>
-            <div>
-              <div className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">
-                350 GSM
-              </div>
-              <div className="text-xs text-[#52525B] mt-0.5">Archival Cotton Stock</div>
             </div>
             <div>
               <div className="font-mono text-lg font-semibold tabular-nums text-[#18181B]">
@@ -222,7 +210,7 @@ export function HomeView({
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-[#71717A]">2027 Calendar Price</span>
                     <span className="font-mono text-sm font-bold text-[#18181B] tabular-nums">
-                      ₹159
+                      ₹199
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4">
@@ -266,7 +254,6 @@ export function HomeView({
             {/* Right Separate Products Column */}
             <div className="lg:col-span-8 space-y-8">
               <ProductEditionGallery columns={3} />
-              <ProductQrCard />
 
               {showcaseProducts.length > 0 && (
                 <>

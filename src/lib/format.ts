@@ -87,7 +87,7 @@ export function updateSeoForPage(title: string, description: string, product?: P
       name: 'Ekagra',
       description,
       currenciesAccepted: 'INR',
-      priceRange: '₹159',
+      priceRange: '₹199',
     });
   }
 }

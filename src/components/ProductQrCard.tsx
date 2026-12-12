@@ -1,21 +1,62 @@
 import { useState } from 'react';
 import { Maximize2, Phone, QrCode, X } from 'lucide-react';
+import logoGpay from '../../1.jpg';
+import logoPhonePe from '../../2.jpg';
+import logoPaytmUpi from '../../3.jpg';
+import logoUpiApp from '../../4.jpg';
+import logoPaytm from '../../5.jpg';
 
 const QR_IMAGE_SRC = '/assets/aistudio/Screenshot__21__da3170cb.png';
 
 interface ProductQrCardProps {
   compact?: boolean;
+  showPaymentLogos?: boolean;
 }
 
-export function ProductQrCard({ compact = false }: ProductQrCardProps) {
+export function ProductQrCard({ compact = false, showPaymentLogos = false }: ProductQrCardProps) {
   const [expanded, setExpanded] = useState(false);
+
+  const paymentLogosStrip = showPaymentLogos ? (
+    <div className="w-full max-w-[280px] pt-2 flex flex-col items-center gap-2.5">
+      <span className="text-[11px] font-medium uppercase tracking-wider text-[#71717A]">
+        Accepted Payment Apps
+      </span>
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <img
+          src={logoGpay}
+          alt="Google Pay"
+          className="h-9 w-9 object-contain rounded-md border border-[#E4E4E7] bg-white p-1"
+        />
+        <img
+          src={logoPhonePe}
+          alt="PhonePe"
+          className="h-9 w-9 object-contain rounded-md border border-[#E4E4E7] bg-white p-1"
+        />
+        <img
+          src={logoUpiApp}
+          alt="UPI App"
+          className="h-9 w-9 object-contain rounded-md border border-[#E4E4E7] bg-white p-1"
+        />
+        <img
+          src={logoPaytm}
+          alt="Paytm"
+          className="h-9 w-9 object-contain rounded-md border border-[#E4E4E7] bg-white p-0.5"
+        />
+      </div>
+      <img
+        src={logoPaytmUpi}
+        alt="Paytm UPI"
+        className="h-6 w-auto max-w-[180px] object-contain"
+      />
+    </div>
+  ) : null;
 
   return (
     <>
       <div className="bg-white/95 backdrop-blur-md border border-[#E4E4E7] rounded-lg p-6 sm:p-8 shadow-xs">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
           {/* Cropped Scannable QR Code Frame */}
-          <div className={compact ? 'md:col-span-5 flex justify-center' : 'md:col-span-5 flex justify-center'}>
+          <div className={compact ? 'md:col-span-5 flex flex-col items-center gap-3' : 'md:col-span-5 flex flex-col items-center gap-3'}>
             <button
               type="button"
               onClick={() => setExpanded(true)}
@@ -34,6 +75,7 @@ export function ProductQrCard({ compact = false }: ProductQrCardProps) {
                 <span>Click to Enlarge QR</span>
               </span>
             </button>
+            {paymentLogosStrip}
           </div>
 
           {/* Info & Direct Order Details */}
@@ -56,7 +98,7 @@ export function ProductQrCard({ compact = false }: ProductQrCardProps) {
               <div>
                 <div className="text-[#71717A]">2027 Calendar Price</div>
                 <div className="font-mono text-sm font-bold text-[#18181B] mt-0.5 tabular-nums">
-                  ₹159
+                  ₹199
                 </div>
               </div>
               <div>
@@ -128,6 +170,12 @@ export function ProductQrCard({ compact = false }: ProductQrCardProps) {
                 />
               </div>
             </div>
+
+            {showPaymentLogos && (
+              <div className="mt-4 flex flex-col items-center">
+                {paymentLogosStrip}
+              </div>
+            )}
 
             <p className="mt-4 text-center text-xs text-[#52525B]">
               +91 8770636787 · ekagra530@gmail.com

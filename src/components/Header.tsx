@@ -4,6 +4,7 @@ import { Search, X } from 'lucide-react';
 export type ActivePage =
   | 'home'
   | 'products'
+  | 'qr'
   | 'catalog'
   | 'product'
   | 'checkout'
@@ -18,7 +19,6 @@ export function Header({
   activePage,
   onNavigate,
 }: HeaderProps) {
-  const [showPromo, setShowPromo] = useState(true);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -30,23 +30,6 @@ export function Header({
 
   return (
     <div className="sticky top-0 z-40 bg-[#FFFDF8]/90 backdrop-blur-md border-b border-[#E4E4E7]/80 no-print">
-      {showPromo && (
-        <div className="flex items-center justify-center relative bg-[#18181B] text-[#FAFAF9] text-[11px] sm:text-xs py-2 pl-3 pr-9 sm:px-10">
-          <p className="truncate text-center">
-            2027 Calendar ₹159 · Pan-India Delivery 5–7 Days · Code{' '}
-            <span className="font-mono font-semibold text-white">WELCOME15</span>
-          </p>
-          <button
-            type="button"
-            onClick={() => setShowPromo(false)}
-            aria-label="Dismiss announcement"
-            className="absolute right-2 sm:right-4 p-1.5 text-zinc-400 hover:text-white transition-colors"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
-
       <header className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <button
@@ -75,7 +58,7 @@ export function Header({
 
         {/* Zone 2: Visible single-line navigation links on both mobile & desktop */}
         <nav
-          className="flex items-center gap-3.5 sm:gap-7 text-xs sm:text-sm font-medium text-[#52525B]"
+          className="flex items-center gap-2.5 sm:gap-7 text-xs sm:text-sm font-medium text-[#52525B]"
           aria-label="Primary"
         >
           <button
@@ -99,6 +82,17 @@ export function Header({
             }`}
           >
             Products
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('qr')}
+            className={`whitespace-nowrap shrink-0 py-1.5 transition-colors border-b min-h-[40px] inline-flex items-center ${
+              activePage === 'qr'
+                ? 'text-[#18181B] border-[#18181B] font-semibold'
+                : 'border-transparent hover:text-[#18181B]'
+            }`}
+          >
+            Scan QR
           </button>
           <button
             type="button"

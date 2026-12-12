@@ -4,7 +4,6 @@ import type { Product } from '../types';
 import { formatINR, getDiscountPercent } from '../lib/format';
 import { CalendarVisual } from './CalendarVisual';
 import { ProductEditionGallery } from './ProductEditionGallery';
-import { ProductQrCard } from './ProductQrCard';
 import type { ActivePage } from './Header';
 
 interface ProductsViewProps {
@@ -56,7 +55,7 @@ export function ProductsView({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#E4E4E7]">
         <div>
           <p className="text-xs font-medium text-[#1E3A8A] mb-2">
-            Ekagra Products · 2027 Calendar · ₹159
+            Ekagra Products · 2027 Calendar · ₹199
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-[#18181B]">
             All Products
@@ -126,7 +125,7 @@ export function ProductsView({
             <div className="pt-4 border-t border-[#F4F4F5] space-y-2.5 text-xs">
               <div className="flex items-center justify-between text-[#52525B]">
                 <span>2027 Calendar Price</span>
-                <span className="font-mono text-sm font-bold text-[#18181B] tabular-nums">₹159</span>
+                <span className="font-mono text-sm font-bold text-[#18181B] tabular-nums">₹199</span>
               </div>
               <div className="flex items-center justify-between text-[#52525B]">
                 <span>Total Published</span>
@@ -159,7 +158,6 @@ export function ProductsView({
         {/* Right Separate Product Column */}
         <section className="lg:col-span-9 space-y-8" aria-label="Products Column">
           <ProductEditionGallery columns={3} />
-          <ProductQrCard />
 
           {visibleProducts.length === 0 && products.length > 0 ? (
             <div className="bg-white/92 backdrop-blur-md border border-[#E4E4E7] rounded-lg p-10 text-center">

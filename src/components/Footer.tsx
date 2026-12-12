@@ -48,6 +48,15 @@ export function Footer({ categories, onNavigate }: FooterProps) {
                   All Products
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('qr')}
+                  className="hover:text-[#18181B] transition-colors"
+                >
+                  Catalog QR Code
+                </button>
+              </li>
               {categories.length > 0 ? (
                 categories.slice(0, 5).map((cat) => (
                   <li key={cat.id}>

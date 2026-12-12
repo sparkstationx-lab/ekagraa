@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-react';
 
-export const CALENDAR_EDITION_PRICE = 159;
+export const CALENDAR_EDITION_PRICE = 199;
+export const CALENDAR_DIMENSIONS = 'Width 48 cm · Length 73 cm';
 
 export interface ShowcaseEditionItem {
   id: string;
@@ -90,7 +91,7 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
   return (
     <>
       <div className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3 sm:gap-4 pb-3 border-b border-[#E4E4E7]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-3 border-b border-[#E4E4E7]">
           <div>
             <p className="text-xs font-medium text-[#1E3A8A]">
               2027 Print Showcase · 6 Sample Sheets
@@ -99,12 +100,16 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
               Ekagra 2027 Devotional Calendar
             </h3>
           </div>
+
+          <span className="text-xs sm:text-sm font-sans font-bold text-[#18181B] text-center self-center">
+            14 pages per calendar (front &amp; back)
+          </span>
+
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <div className="flex items-baseline gap-1.5 font-mono tabular-nums">
               <span className="text-2xl sm:text-3xl font-bold text-[#18181B]">
                 ₹{CALENDAR_EDITION_PRICE}
               </span>
-              <span className="text-xs font-sans text-[#52525B]">/ calendar</span>
             </div>
             <span className="text-xs text-[#71717A] hidden sm:inline">· Tap any sheet to zoom</span>
           </div>
@@ -152,6 +157,9 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
                   </h4>
                   <p className="mt-1 text-[11px] sm:text-xs text-[#52525B] line-clamp-1">
                     {item.subtitle}
+                  </p>
+                  <p className="mt-1.5 text-[10px] sm:text-[11px] font-mono text-[#52525B] tabular-nums">
+                    Size: {CALENDAR_DIMENSIONS}
                   </p>
                 </div>
 
@@ -208,7 +216,7 @@ export function ProductEditionGallery({ columns = 3 }: ProductEditionGalleryProp
             <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3 border-b border-[#E4E4E7] shrink-0">
               <div className="min-w-0">
                 <p className="text-[11px] sm:text-xs font-mono text-[#71717A] tabular-nums">
-                  {activeItem.code} · {activeItem.hindiMonth} · ₹{activeItem.price}
+                  {activeItem.code} · {activeItem.hindiMonth} · {CALENDAR_DIMENSIONS} · ₹{activeItem.price}
                 </p>
                 <h3 className="font-serif text-lg sm:text-2xl font-semibold text-[#18181B] truncate">
                   {activeItem.title}

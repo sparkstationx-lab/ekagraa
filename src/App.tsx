@@ -6,6 +6,7 @@ import { updateSeoForPage } from './lib/format';
 import { Header, type ActivePage } from './components/Header';
 import { HomeView } from './components/HomeView';
 import { ProductsView } from './components/ProductsView';
+import { QrCatalogPage } from './components/QrCatalogPage';
 import { CatalogView } from './components/CatalogView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { CartDrawer } from './components/CartDrawer';
@@ -101,6 +102,10 @@ export default function App() {
       products: [
         'Products — Ekagra',
         'Browse all published calendar editions in the dedicated Ekagra products column.',
+      ],
+      qr: [
+        'Scan Catalog QR Code — Ekagra',
+        'Scan the Ekagra product QR code for 2027 calendar pricing and direct ordering.',
       ],
       catalog: [
         'Calendar Store — Ekagra',
@@ -283,6 +288,8 @@ export default function App() {
                   onToggleWishlist={handleToggleWishlist}
                 />
               )}
+
+              {page === 'qr' && <QrCatalogPage onNavigate={handleNavigate} />}
 
             {page === 'catalog' && (
               <CatalogView

@@ -341,7 +341,7 @@ export function CatalogView({
                       <div>
                         <div className="flex items-center justify-between gap-2 text-xs text-[#71717A] mb-1.5">
                           <span className="truncate">
-                            {product.categoryName} · {product.pageCount} pp
+                            {product.categoryName} · {product.dimensions || 'Width 48 cm · Length 73 cm'}
                           </span>
                           <span className="inline-flex items-center gap-1 font-mono tabular-nums text-[#18181B] shrink-0">
                             <Star className="w-3 h-3 fill-[#926C15] text-[#926C15]" />
