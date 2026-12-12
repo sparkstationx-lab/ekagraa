@@ -1,0 +1,55 @@
+{
+  "categories": [],
+  "products": [],
+  "reviews": [],
+  "coupons": [
+    {
+      "id": "cpn-1",
+      "code": "WELCOME15",
+      "description": "15% off on orders above ₹799 (up to ₹400 off)",
+      "type": "percent",
+      "value": 15,
+      "minOrderAmount": 799,
+      "maxDiscount": 400,
+      "active": true,
+      "usageCount": 0,
+      "expiresAt": "2027-03-31"
+    },
+    {
+      "id": "cpn-2",
+      "code": "FESTIVE20",
+      "description": "20% off on seasonal & festival orders above ₹1,499 (up to ₹600 off)",
+      "type": "percent",
+      "value": 20,
+      "minOrderAmount": 1499,
+      "maxDiscount": 600,
+      "active": true,
+      "usageCount": 0,
+      "expiresAt": "2027-02-28"
+    },
+    {
+      "id": "cpn-3",
+      "code": "CORP25",
+      "description": "Flat ₹500 off on corporate & bulk orders above ₹2,500",
+      "type": "flat",
+      "value": 500,
+      "minOrderAmount": 2500,
+      "maxDiscount": 500,
+      "active": true,
+      "usageCount": 0,
+      "expiresAt": "2027-06-30"
+    }
+  ],
+  "orders": [],
+  "users": [],
+  "contactMessages": [],
+  "newsletterSubscribers": [
+    {
+      "id": "nl-1",
+      "email": "editorial.reader@example.in",
+      "createdAt": "2026-11-10T09:00:00Z"
+    }
+  ],
+  "adminCredentialHash": null,
+  "orderSequence": 1044
+}
